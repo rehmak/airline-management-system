@@ -1,0 +1,43 @@
+=== Airline Management System: demo run ===
+
+Today is 15 Dec 12:00. Searching KHI -> ISB:
+  PK301  departs 20 Dec 08:00  fare PKR 18,500  (24 seats)
+
+Registering passengers...
+  Passenger[id=1, name=Usman Tariq, cnic=4210112345671]
+  Passenger[id=2, name=Mariam Shah, cnic=4210198765432]
+  Passenger[id=3, name=Imran Qureshi, cnic=3520212345678]
+  Passenger[id=4, name=Hira Javed, cnic=4220156789012]
+  Register CNIC with dashes -> rejected: CNIC must be 13 digits without dashes
+
+Booking seats on PK301...
+  PNR ZWZAMR  PK301 seat 1A  passenger 1  PKR 18,500
+  PNR 6ZYUM8  PK301 seat 1B  passenger 2  PKR 18,500
+  PNR DJ5YCX  PK301 seat 3C  passenger 3  PKR 18,500
+  PNR 7DWD3Z  PK210 seat 2D  passenger 4  PKR 16,000
+  Book taken seat 1A -> rejected: Seat 1A on PK301 is already taken
+  Book seat 9Z -> rejected: Seat 9Z does not exist on PK301
+  Book Usman a second seat on PK301 -> rejected: Passenger already has a seat on PK301
+  Book 30 minutes before departure -> rejected: Booking closes 1 hour before departure
+
+Seat map for PK301:
+      A B   C D 
+   1  X X   . . 
+   2  . .   . . 
+   3  . .   X . 
+   4  . .   . . 
+   5  . .   . . 
+   6  . .   . . 
+  (X = taken, . = free)
+
+Cancellations and refunds (90% if 48h+ before, 50% if 24-48h, 0 if under 24h):
+  6ZYUM8 cancelled 5 days early     -> refund PKR 16,650 of 18,500
+  7DWD3Z cancelled ~26 hours early  -> refund PKR 8,000 of 16,000
+  Cancel 6ZYUM8 again -> rejected: Booking 6ZYUM8 is already cancelled
+  Freed seat 1B rebooked: PNR UYRUJV for passenger 4
+
+Flight report (revenue counts kept cancellation fees):
+  Flight Route     Departure             Sold      Load  Revenue (PKR)
+  PK301  KHI-ISB   20 Dec 08:00         3/24        13%         57,350
+  PK302  ISB-KHI   20 Dec 19:00         0/24         0%              0
+  PK210  KHI-LHE   20 Dec 11:30         0/24         0%          8,000
